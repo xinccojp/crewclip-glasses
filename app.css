@@ -1,0 +1,59 @@
+/* CrewClip for Meta Ray-Ban Display（README.md）
+   グラスの表示は 600×600 の「光を足す」画面: 黒は光らない＝向こうが透けて見える。カードだけを光らせる。
+   色・字・角丸は Meta の部品集（@wearables-ui-toolkit/mrbd）に合わせる: 面 #30333a・文字 #fff/#cfd3d9・青 #2694fe・緑 #26a756・角丸 32・Noto Sans。
+   大きさは 600 を 1 とした単位（--u）で書き、パソコンで開いても同じ並びになるようにする */
+* { box-sizing: border-box; }
+:root {
+  --face: #30333a; --face-2: #3d4048; --fg: #ffffff; --fg-2: #cfd3d9;
+  --blue: #2694fe; --green: #26a756; --red: #d64541; --amber: #ffb000;
+  color-scheme: dark;
+}
+html, body { margin: 0; block-size: 100%; background: #000; color: var(--fg); font-family: "Noto Sans", system-ui, sans-serif; overflow: hidden; }
+body { display: grid; place-items: center; align-content: center; gap: 12px; }
+.lens { --u: calc(min(100vw, 100vh) / 600); inline-size: calc(600 * var(--u)); block-size: calc(600 * var(--u)); position: relative; }
+@media (min-width: 760px) and (min-height: 760px) {
+  /* パソコンで開いたとき: 600×600 の枠で見せる（グラスと同じ大きさ） */
+  .lens { --u: 1px; outline: 1px solid #222; border-radius: 12px; }
+}
+.howto { margin: 0; color: #666; font-size: 14px; }
+@media (max-width: 759px), (max-height: 759px) { .howto { display: none; } }
+
+.card { position: absolute; inset: calc(20 * var(--u)); display: flex; flex-direction: column; gap: calc(14 * var(--u));
+  padding: calc(32 * var(--u)); background: var(--face); border-radius: calc(32 * var(--u)); overflow: hidden; }
+.card[hidden] { display: none; }
+.eyebrow { margin: 0; font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); color: var(--fg-2); }
+.brand { color: var(--amber); font-weight: 700; }
+.title { margin: 0; font-size: calc(40 * var(--u)); line-height: calc(48 * var(--u)); font-weight: 700; }
+.title.small { font-size: calc(34 * var(--u)); line-height: calc(42 * var(--u)); }
+.body { margin: 0; font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); color: var(--fg-2); }
+.danger { margin: 0; font-size: calc(26 * var(--u)); line-height: calc(34 * var(--u)); color: var(--amber); font-weight: 700; }
+.spacer { flex: 1; }
+.hint { margin: 0; font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); color: var(--fg-2); }
+.pill { display: inline-block; padding: 0 calc(14 * var(--u)); border-radius: 999px; background: var(--blue); color: #fff; font-weight: 700; }
+.sep { color: #777; }
+
+/* 進み具合: ステップ数だけ区切った線 */
+.bar { display: flex; gap: calc(6 * var(--u)); }
+.bar i { flex: 1; block-size: calc(6 * var(--u)); border-radius: 3px; background: #555a63; }
+.bar i.done { background: var(--green); }
+.bar i.now { background: var(--blue); }
+
+/* 動画はレンズ全面に貼らず、角丸の窓の中で流す */
+.media { border-radius: calc(24 * var(--u)); overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+.media video { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.choices { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(10 * var(--u)); }
+.choices li { padding: calc(12 * var(--u)) calc(18 * var(--u)); border-radius: calc(24 * var(--u)); background: var(--face-2);
+  font-size: calc(26 * var(--u)); line-height: calc(34 * var(--u)); border: calc(3 * var(--u)) solid transparent; }
+.choices li.sel { border-color: var(--blue); }
+.choices li.right { background: var(--green); border-color: var(--green); }
+.choices li.wrong { background: var(--red); border-color: var(--red); }
+.note { margin: 0; min-block-size: calc(32 * var(--u)); font-size: calc(24 * var(--u)); line-height: calc(32 * var(--u)); color: var(--fg-2); }
+
+.done-head { display: flex; gap: calc(18 * var(--u)); align-items: center; }
+.check { flex: none; display: grid; place-items: center; inline-size: calc(72 * var(--u)); block-size: calc(72 * var(--u)); border-radius: 50%;
+  background: var(--green); font-size: calc(44 * var(--u)); font-weight: 700; }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(2 * var(--u)); font-size: calc(22 * var(--u)); line-height: calc(30 * var(--u)); color: var(--fg-2); }
+.log li { display: flex; gap: calc(12 * var(--u)); }
+.log b { color: var(--green); font-weight: 700; }
+.log time { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--fg); }

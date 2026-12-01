@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="CrewClip on Meta Ray-Ban Display: each step of your procedure on the lens, and every step is logged.">
+<meta name="mrbd-web-app-capable" content="yes">
+<meta name="application-name" content="CrewClip">
+<title>CrewClip</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="lens" class="lens" aria-live="polite">
+
+  <!-- はじめ: 手順の名前・ステップ数・つまんで始める -->
+  <section id="start" class="card" hidden>
+    <p class="eyebrow"><span class="brand">CrewClip</span> · Procedure</p>
+    <h1 class="title">Lock out Pump P-3 before service</h1>
+    <p class="body" id="start-body">6 steps · about 3 min · one quick check at the end</p>
+    <div class="spacer"></div>
+    <p class="hint"><span class="pill">Pinch</span> <span id="start-action">Start</span></p>
+  </section>
+
+  <!-- ステップ: 1 つずつ。つまむ＝できた -->
+  <section id="step" class="card" hidden>
+    <p class="eyebrow"><span id="step-count"></span> · <span id="step-phase"></span></p>
+    <div class="bar" id="bar"></div>
+    <h1 class="title" id="step-title"></h1>
+    <div class="media" id="media" hidden><video id="clip" src="lockout-clip.mp4" muted loop playsinline preload="auto"></video></div>
+    <p class="body" id="step-body"></p>
+    <p class="danger" id="step-danger" hidden></p>
+    <div class="spacer"></div>
+    <p class="hint"><span class="pill">Pinch</span> Done <span class="sep">·</span> ← Back</p>
+  </section>
+
+  <!-- 最後の確かめ: 上下で選んで、つまんで答える -->
+  <section id="quiz" class="card" hidden>
+    <p class="eyebrow">Quick check</p>
+    <h1 class="title small" id="quiz-q"></h1>
+    <ol class="choices" id="choices"></ol>
+    <p class="note" id="quiz-note"></p>
+    <div class="spacer"></div>
+    <p class="hint">↑ ↓ Choose <span class="sep">·</span> <span class="pill">Pinch</span> Answer</p>
+  </section>
+
+  <!-- 記録: 何時にどのステップを済ませたか -->
+  <section id="done" class="card" hidden>
+    <p class="eyebrow"><span class="brand">CrewClip</span> · Logged</p>
+    <div class="done-head"><span class="check">✓</span><div><h1 class="title small">All steps done</h1><p class="body" id="done-sum"></p></div></div>
+    <ol class="log" id="log"></ol>
+    <div class="spacer"></div>
+    <p class="hint"><span class="pill">Pinch</span> Start over</p>
+  </section>
+</main>
+<p class="howto">Preview: Enter = pinch · arrow keys = swipe. On the glasses, use the Neural Band.</p>
+</body>
+</html>

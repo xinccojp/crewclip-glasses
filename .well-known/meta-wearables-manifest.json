@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "CrewClip",
+  "description": "Each step of your procedure on the lens. Every step is logged.",
+  "appearance": {
+    "theme_color": "#FFB000",
+    "icon": { "src": "/crewclip-glasses/icon.png", "type": "monochrome" }
+  }
+}
