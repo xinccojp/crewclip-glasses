@@ -7,7 +7,7 @@
 
 const STEPS = [
   { phase: "Watch first", title: "Why we lock out", video: true,
-    body: "Watch the 12-second clip. A machine can start while your hands are inside." },
+    body: "Watch the 8-second clip. A machine can start while your hands are inside." },
   { phase: "Before you start", title: "Tell the team",
     body: "Tell everyone nearby that Pump P-3 is going down for service." },
   { phase: "Shut down", title: "Stop Pump P-3",

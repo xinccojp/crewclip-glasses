@@ -6,7 +6,7 @@ Meta Ray-Ban Display（MRBD）の **Web アプリ** として動く CrewClip の
 - 公開先: https://xinccojp.github.io/crewclip-glasses/ （GitHub Pages・main の直下）
 - グラスに追加する QR の中身: `fb-viewapp://web_app_deep_link?appName=CrewClip&appUrl=https%3A%2F%2Fxinccojp.github.io%2Fcrewclip-glasses%2F`
   （ふつうの https の QR はグラスが拾わない。Meta の決まり）。`qr.png` がその QR
-- 手順の中身: 「Pump P-3 を整備する前のロックアウト」6 ステップ（1 つ目は 12 秒の動画＝CrewClip の見本 Corvane のロックアウト）＋確かめ 1 問。
+- 手順の中身: 「Pump P-3 を整備する前のロックアウト」6 ステップ（1 つ目は 8 秒の動画＝CrewClip の見本 Corvane のロックアウト。元は 12 秒だが、8 秒目からの場面で南京錠に鍵が刺さったままだったので 2026-12-01 に外した。安全の見せ方は ../crewclip-安全表現チェック表.md）＋確かめ 1 問。
   架空の設備。言葉はグラス＝保守の決まり（team・techs。crew・jobsite は使わない）
 
 ## グラスに入れる（初回）
