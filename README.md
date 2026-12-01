@@ -6,7 +6,7 @@ Meta Ray-Ban Display（MRBD）の **Web アプリ** として動く CrewClip の
 - 公開先: https://xinccojp.github.io/crewclip-glasses/ （GitHub Pages・main の直下）
 - グラスに追加する QR の中身: `fb-viewapp://web_app_deep_link?appName=CrewClip&appUrl=https%3A%2F%2Fxinccojp.github.io%2Fcrewclip-glasses%2F`
   （ふつうの https の QR はグラスが拾わない。Meta の決まり）。`qr.png` がその QR
-- 手順の中身: 「Pump P-3 を整備する前のロックアウト」6 ステップ（1 つ目は 8 秒の動画＝CrewClip の見本 Corvane のロックアウト。元は 12 秒だが、8 秒目からの場面で南京錠に鍵が刺さったままだったので 2026-12-01 に外した。安全の見せ方は ../crewclip-安全表現チェック表.md）＋確かめ 1 問。
+- 手順の中身（2026-12-01 から 2 つ。はじめの画面で ↑↓ で選ぶ）: ①保守＝「Pump P-3 を整備する前のロックアウト」6 ステップ（1 つ目は 8 秒の動画＝CrewClip の見本 Corvane のロックアウト。元は 12 秒だが、8 秒目からの場面で南京錠に鍵が刺さったままだったので外した）②建設現場＝「Tie off before roof edge work」6 ステップ（作業場所の確認→ハーネス点検→はしご 4:1・上端 3 ft→定格アンカー（手すり不可）→ランヤード→声かけ）。それぞれ確かめ 1 問。架空の設備・現場。安全の見せ方は ../crewclip-安全表現チェック表.md。言葉は 12/1 から保守と建設の両方（crew・jobsite も可）
   架空の設備。言葉はグラス＝保守の決まり（team・techs。crew・jobsite は使わない）
 
 ## グラスに入れる（初回）
@@ -23,7 +23,7 @@ Meta Ray-Ban Display（MRBD）の **Web アプリ** として動く CrewClip の
 
 | 画面 | つまむ（Enter） | → / ↓ | ← / ↑ | 戻る |
 |---|---|---|---|---|
-| はじめ | 始める（途中なら続きから） | 同じ | — | アプリを閉じる |
+| はじめ | 選んだ手順を始める（途中なら続きから） | ↓ 次の手順 | ↑ 前の手順 | アプリを閉じる |
 | ステップ | できた → 次へ（時刻を残す） | 同じ | 前のステップ | はじめへ |
 | 確かめ | 答える | ↓ 次の選択肢 | ↑ 前の選択肢・← 最後のステップへ | はじめへ |
 | 記録 | 最初から | 同じ | — | — |
@@ -35,7 +35,7 @@ Meta Ray-Ban Display（MRBD）の **Web アプリ** として動く CrewClip の
 - 表示は 600×600 の「光を足す」画面。背景は黒（透ける）で、カードだけを光らせる。色・字・角丸は Meta の部品集
   `@wearables-ui-toolkit/mrbd` に合わせた（面 #30333a・文字 #fff/#cfd3d9・青 #2694fe・緑 #26a756・角丸 32・Noto Sans・見出し 40/48・本文 28/36）
 - 動画はレンズ全面に貼らず、カードの中の角丸の窓で流す（音なし・くり返し）
-- Web アプリはグラスのマイク・カメラを使えない → 値の入力・写真はしない。記録はグラスの localStorage（`crewclip.glasses.v1`）だけ。
+- Web アプリはグラスのマイク・カメラを使えない → 値の入力・写真はしない。記録はグラスの localStorage（`crewclip.glasses.v2`）だけ。
   上長への送信・報告書は無い（試作）
 - 名前とアイコン: `.well-known/meta-wearables-manifest.json`（アイコンは白 1 色の PNG。グラスが色を付ける）。Jekyll が `.well-known` を
   落とさないよう `.nojekyll`

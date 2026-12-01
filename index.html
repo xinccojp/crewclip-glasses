@@ -18,13 +18,13 @@
 <body>
 <main id="lens" class="lens" aria-live="polite">
 
-  <!-- はじめ: 手順の名前・ステップ数・つまんで始める -->
+  <!-- はじめ: 手順を選ぶ（↑↓）・つまんで始める -->
   <section id="start" class="card" hidden>
-    <p class="eyebrow"><span class="brand">CrewClip</span> · Procedure</p>
-    <h1 class="title">Lock out Pump P-3 before service</h1>
-    <p class="body" id="start-body">6 steps · about 3 min · one quick check at the end</p>
+    <p class="eyebrow"><span class="brand">CrewClip</span> · Procedures</p>
+    <ol class="choices procs" id="procs"></ol>
+    <p class="body small">Each step on the lens · one quick check at the end</p>
     <div class="spacer"></div>
-    <p class="hint"><span class="pill">Pinch</span> <span id="start-action">Start</span></p>
+    <p class="hint">↑ ↓ Choose <span class="sep">·</span> <span class="pill">Pinch</span> <span id="start-action">Start</span></p>
   </section>
 
   <!-- ステップ: 1 つずつ。つまむ＝できた -->

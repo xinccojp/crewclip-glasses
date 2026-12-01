@@ -57,3 +57,9 @@ body { display: grid; place-items: center; align-content: center; gap: 12px; }
 .log li { display: flex; gap: calc(12 * var(--u)); }
 .log b { color: var(--green); font-weight: 700; }
 .log time { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--fg); }
+
+/* はじめの画面: 手順の一覧（選んでいる行は青い枠） */
+.procs li { display: grid; gap: calc(2 * var(--u)); }
+.procs li b { font-size: calc(28 * var(--u)); line-height: calc(36 * var(--u)); color: var(--fg); }
+.procs li span { font-size: calc(22 * var(--u)); line-height: calc(30 * var(--u)); color: var(--fg-2); }
+.body.small { font-size: calc(22 * var(--u)); line-height: calc(30 * var(--u)); }
